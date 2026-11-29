@@ -4,22 +4,34 @@
 
 **Medidor y control IoT para el cargador de un carro eléctrico**
 
-Mide cada carga, la habilita o la detiene y lo sube todo por WiFi a una app propia.
+Una PCB propia diseñada en Altium, fabricada en JLCPCB y conectada a una app en Firebase.
+Mide cada carga, la pausa o la reanuda desde el celular y separa la red de 120–240 V de todo lo que se puede tocar.
 
 [![Estado](https://img.shields.io/badge/estado-funcionando%20%C2%B7%20falta%20calibrar-2e7d32)](#estado)
 [![Video](https://img.shields.io/badge/video-YouTube-FF0000?logo=youtube&logoColor=white)](https://youtu.be/911OGRqqaCk)
-[![App](https://img.shields.io/badge/app-Firebase-FFCA28?logo=firebase&logoColor=black)](https://evse-monitor-d37rs.web.app)
+[![Informe](https://img.shields.io/badge/informe-PDF%20%C2%B7%205%20p%C3%A1ginas-546e7a?logo=adobeacrobatreader&logoColor=white)](docs/informe/EVSE_Monitor_Informe.pdf)
 [![Altium Designer 25](https://img.shields.io/badge/Altium%20Designer-25-A5915F?logo=altiumdesigner&logoColor=white)](altium/)
+[![PCB](https://img.shields.io/badge/PCB-130%20%C3%97%20100%20mm%20%C2%B7%202%20capas-1b5e20)](#la-pcb)
+[![JLCPCB](https://img.shields.io/badge/fabricada%20en-JLCPCB-0b6bcb)](docs/fabricacion/)
+<br>
 [![ESP32-S3](https://img.shields.io/badge/ESP32--S3-WROOM--1-E7352C?logo=espressif&logoColor=white)](#componentes-principales)
 [![Red 120–240 VAC](https://img.shields.io/badge/red-120%E2%80%93240%20VAC-c62828)](#seguridad)
-[![PCB](https://img.shields.io/badge/PCB-130%20%C3%97%20100%20mm%20%C2%B7%202%20capas-1b5e20)](#la-placa)
+[![Firmware](https://img.shields.io/badge/firmware-C%2B%2B%20%C2%B7%20PlatformIO-00599C?logo=cplusplus&logoColor=white)](firmware/evse_monitor/)
+[![App](https://img.shields.io/badge/app-Firebase-FFCA28?logo=firebase&logoColor=black)](app/)
 [![Portafolio](https://img.shields.io/badge/portafolio-nicolasgomez.dev-22d3ee)](https://nicolasgomez.dev/#hw-evse)
 
-<img src="docs/fotos/placa_1_arriba.jpg" alt="La placa EVSE Monitor ensamblada, vista desde arriba, con la sonda, el CT y el USB conectados" width="620">
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/render_3d.webp" alt="Render 3D de la PCB EVSE Monitor en Altium Designer, vista desde arriba"></td>
+    <td width="50%"><img src="docs/img/placa_real.webp" alt="La placa 1 ensamblada por JLCPCB, vista desde arriba en la misma orientación que el render"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>El diseño.</b> Render 3D en Altium Designer, antes de mandarla a fabricar.</sub></td>
+    <td align="center"><sub><b>La placa.</b> La Rev 1.0 tal como llegó de JLCPCB. Funcionó sin cortar pistas ni soldar puentes.</sub></td>
+  </tr>
+</table>
 
-<sub>La placa 1 en el banco. Arriba, la zona de red con los fusibles; en el centro, la barrera de aislamiento; abajo, el lado de baja tensión con el ESP32-S3.</sub>
-
-### [▶ Mira el video del proyecto](https://youtu.be/911OGRqqaCk)
+<a href="https://youtu.be/911OGRqqaCk"><img src="docs/img/video.webp" alt="Video en YouTube: el sistema funcionando, con la placa en la red, la app y el control de la carga" width="720"></a>
 
 </div>
 
@@ -39,79 +51,84 @@ todo por WiFi a una app propia, desde donde también llegan las órdenes.
 Trabaja en 120 V monofásico (L–N) y en 240 V bifásico (L1–L2), así que una parte de la placa vive conectada a la
 red eléctrica y la otra a 3,3 V, al alcance de un cable USB. Casi todo el diseño gira alrededor de esa frontera.
 
-## Funcionando
-
-<table>
-  <tr>
-    <td width="58%"><img src="docs/fotos/banco_con_red.jpg" alt="Banco de pruebas: transformador de aislamiento, bombillo encendido como carga y la placa conectada"></td>
-    <td width="42%" rowspan="2" align="center"><img src="docs/fotos/app_celular.jpg" alt="Captura de la app en el celular: circuito de carga, temperaturas, red y medidor de potencia" width="250"></td>
-  </tr>
-  <tr>
-    <td><sub><b>Con la red.</b> La placa se alimenta de la red a través de un transformador de aislamiento 110:110 V y mide un bombillo de prueba.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/fotos/sistema_completo.jpg" alt="El sistema completo: placa, sonda de temperatura, botón de parada y la app en el computador"></td>
-    <td><sub><b>La app en el celular</b> (captura real, antes de calibrar: por eso la tensión sale en 184 V). Arriba, el circuito de carga con K1; luego la sonda, la placa, la red y el medidor de potencia.<br><br><b>A la izquierda, el sistema completo:</b> placa, sonda DS18B20, botón de parada de emergencia en J7 y la app abierta en el computador.</sub></td>
-  </tr>
-</table>
-
 ## En cifras
 
 | | |
 |---|---|
 | 🔌 Entrada | 100–264 VAC, en 120 V L–N o en 240 V L1–L2 |
 | 📈 Mide | tensión, corriente, potencia, energía, frecuencia y temperatura |
-| 🧠 Cerebro | ESP32-S3 con WiFi y 16 MB de flash |
+| 🧠 Cerebro | ESP32-S3 con WiFi, 16 MB de flash y 2 MB de PSRAM |
 | 🟩 Placa | 130 × 100 mm, 2 capas, FR-4 de 1,6 mm, cobre de 1 oz y HASL sin plomo |
-| 🛡️ Barrera | 6,7 mm sin cobre entre la red y el lado de baja tensión |
+| 🛡️ Barrera | 6,7 mm sin cobre entre la red y el lado de baja tensión (creepage ≥ 6,4 mm, clearance ≥ 5,5 mm) |
 | 🧩 Piezas | 58 referencias, 127 piezas por placa, casi todas soldadas por JLCPCB |
+| 📐 Esquemático | 6 hojas jerárquicas en Altium Designer 25, con clases de red `HV_AC`, `ANALOG` y `USB` |
+| ✅ Revisión | DRC con 0 violaciones eléctricas, Gerber comparados contra la PCB taladro por taladro (304) y 58 scripts propios en Python |
 | 💾 Software | firmware de unas 4.000 líneas de C++ y app web de unas 3.000 líneas, sin framework |
-| ✅ Pruebas | H0–H6 de hardware y S1–S6 con firmware aprobadas; red por transformador de aislamiento; 2 actualizaciones OTA |
-| 🗓️ Tiempo | del 6 oct al 27 nov de 2026: de la primera hoja del esquemático al sistema funcionando |
+| 🧪 Pruebas | H0–H6 de hardware y S1–S6 con firmware aprobadas, red por transformador de aislamiento y 2 actualizaciones OTA |
+| 🗓️ Tiempo | del 6 oct al 27 nov de 2026, de la primera hoja del esquemático al sistema funcionando |
 
-## Qué tiene de interesante
+## Diseño en Altium
 
-- **Medición directa sobre la red, con aislamiento reforzado.** La tensión entra por un divisor resistivo y un
-  amplificador aislado TI AMC3330. La corriente, por un transformador de núcleo partido que se abraza a L1 sin
-  cortar el cable. Las dos llegan a un ATM90E26, un medidor de energía monofásico que entrega los resultados por SPI.
-- **Sin contactor.** La placa no corta la potencia. Un PhotoMOS Panasonic con aislamiento reforzado de
-  5000 Vrms abre o cierra los bornes de habilitación del EVSE y el cargador hace el resto. La Rev 1.0 lleva el
-  AQY214EHAX (normalmente abierto), porque el AQY414EHAX (normalmente cerrado) no estaba en stock; usan la misma huella.
-- **Tres zonas que no se tocan.** Zona de red, isla del EVSE y lado SELV, separadas por una franja sin cobre
-  en ninguna capa. Solo la cruzan las tres piezas hechas para eso, la fuente AC-DC aislada, el AMC3330 y el PhotoMOS.
-- **Las protecciones no dependen de internet.** El corte por temperatura, el botón de parada, las fallas, los límites
-  y el horario se deciden en la ESP32-S3. Si se cae el WiFi, las mediciones se guardan en un búfer de 7 MB en la flash
-  y se suben al volver. Un RTC con pila (DS3231) fecha todo aunque se vaya la luz.
-- **Conexión saliente cifrada, sin servidor propio.** La ESP32 entra a Firebase con su propia cuenta, sube los datos y
-  escucha sus órdenes por una conexión TLS que abre ella misma: sin VPN, sin puertos abiertos en la casa.
-- **Ninguna orden se da por hecha.** En la app, «Pausar» o «Reanudar» muestra el recorrido App → Nube → Placa → K1 y
-  espera a que la placa confirme que el relé cambió.
-- **Se actualiza por internet.** El firmware nuevo se sube a la base en partes y la placa lo instala en unos 70 s,
-  con vuelta atrás si no arranca. Así llegaron a la placa el 1.0.2 y el 1.0.3.
-- **Pensada para fabricar.** SMD comunes en la cara superior para que JLCPCB los ensamble, y cada componente elegido
-  comparando 2 o 3 opciones contra su datasheet y el stock real.
-- **Revisada con scripts propios.** 58 scripts en Python leen los `.SchDoc` y el `.PcbDoc` de Altium para
-  revisar redes, clases, reglas y ruteo, y comparan los Gerber contra la PCB antes de mandarlos a fabricar.
+### Esquemático jerárquico
 
-## La placa
+Seis hojas en Altium Designer 25. La hoja superior une los bloques con entradas de hoja y puertos, y los rieles
+(`+VIN`, `+3V3`, `+3V3A`, `GND`) van con puertos de alimentación globales. Cada pieza lleva fabricante, número de
+parte, proveedor y forma de montaje como parámetros, que salen directo a la BOM de JLCPCB. Haz clic en una hoja para
+verla en grande, o abre el PDF completo en [`docs/revisiones/PROYECTO_F7.pdf`](docs/revisiones/PROYECTO_F7.pdf).
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/img/render_3d.webp" alt="Render 3D de la placa EVSE Monitor en Altium, vista desde arriba"></td>
+    <td width="33%"><a href="docs/img/hoja_01_top.webp"><img src="docs/img/hoja_01_top.webp" alt="Hoja 01_TOP: diagrama de bloques jerárquico"></a></td>
+    <td width="33%"><a href="docs/img/hoja_02_alimentacion.webp"><img src="docs/img/hoja_02_alimentacion.webp" alt="Hoja 02_ALIMENTACION: red, fusibles, varistor, AC-DC y rieles de 12 V y 3,3 V"></a></td>
+    <td width="33%"><a href="docs/img/hoja_03_medicion.webp"><img src="docs/img/hoja_03_medicion.webp" alt="Hoja 03_MEDICION: divisor, AMC3330, entrada del CT y ATM90E26"></a></td>
+  </tr>
+  <tr>
+    <td><sub><b><code>01_TOP</code></b> · diagrama de bloques e interfaces entre hojas</sub></td>
+    <td><sub><b><code>02_ALIMENTACION</code></b> · fusibles, varistor, Mean Well IRM-20-12, R-78CK3.3 y filtros LC</sub></td>
+    <td><sub><b><code>03_MEDICION</code></b> · divisor de tensión, AMC3330, carga del CT y ATM90E26</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/img/hoja_04_mcu.webp"><img src="docs/img/hoja_04_mcu.webp" alt="Hoja 04_MCU: ESP32-S3, CH340C, auto-reset, USB-C y LEDs"></a></td>
+    <td><a href="docs/img/hoja_05_sensores.webp"><img src="docs/img/hoja_05_sensores.webp" alt="Hoja 05_SENSORES: DS18B20, AHT20 y DS3231 con pila"></a></td>
+    <td><a href="docs/img/hoja_06_actuacion.webp"><img src="docs/img/hoja_06_actuacion.webp" alt="Hoja 06_ACTUACION: driver AO3400A y PhotoMOS K1 hacia J2"></a></td>
+  </tr>
+  <tr>
+    <td><sub><b><code>04_MCU</code></b> · ESP32-S3, puente USB-UART CH340C, auto-reset con dos NPN, USB-C con ESD y LEDs</sub></td>
+    <td><sub><b><code>05_SENSORES</code></b> · sonda DS18B20 por 1-Wire, AHT20 por I²C y RTC DS3231 con pila</sub></td>
+    <td><sub><b><code>06_ACTUACION</code></b> · driver AO3400A y PhotoMOS K1 con contacto seco hacia J2</sub></td>
+  </tr>
+</table>
+
+### La PCB
+
+Dos capas de 130 × 100 mm. La forma de la placa la definió la barrera de aislamiento: a la izquierda todo lo que toca
+la red (clase `HV_AC`), en el centro una franja de 6,7 mm sin cobre en ninguna capa y a la derecha el lado SELV de
+12 V y 3,3 V. Solo cruzan la franja la fuente AC-DC aislada, el AMC3330 y el PhotoMOS.
+
+<table>
+  <tr>
     <td width="50%"><img src="docs/img/layout_2d.webp" alt="Layout 2D de la PCB en Altium con la zona de red, la barrera y el lado SELV"></td>
+    <td width="50%"><img src="docs/revisiones/gerber/top_cobre_serigrafia.png" alt="Gerber de la cara superior: cobre, serigrafía y taladros"></td>
   </tr>
   <tr>
-    <td><sub>Render 3D en Altium. A la izquierda la zona de red, en el centro la barrera de aislamiento y a la derecha el lado de baja tensión.</sub></td>
-    <td><sub>Layout 2D en Altium. La franja rayada vertical es la barrera de aislamiento.</sub></td>
+    <td><sub><b>Layout 2D en Altium.</b> La franja rayada vertical es la barrera de aislamiento.</sub></td>
+    <td><sub><b>Gerber de la cara superior</b> (cobre, serigrafía y taladros), tal como lo ve el fabricante. Los planos de cobre se cortan en la barrera.</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/img/esquematico.gif" alt="Las seis hojas del esquemático jerárquico en Altium, una tras otra" width="560"><br><sub>Las seis hojas del esquemático jerárquico, una tras otra.</sub></td>
+    <td><img src="docs/revisiones/F8_ubicacion.png" alt="Ubicación de los componentes por zonas: red en rojo, barrera en gris y SELV en verde"></td>
+    <td><img src="docs/revisiones/F8_ruteo_completado.png" alt="Ruteo completo de la PCB, con las pistas de red más anchas a la izquierda"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Ubicación por zonas.</b> Roja la red, gris la barrera y verde el lado SELV, con la ESP32-S3 y su antena en el borde.</sub></td>
+    <td><sub><b>Ruteo completo.</b> Pistas anchas para la red a la izquierda y señales de medición cortas y alejadas de la conmutación.</sub></td>
   </tr>
 </table>
 
 Por qué quedó así, con las distancias, los planos de tierra y lo que se dejó por fuera, está explicado paso a paso
-en [`docs/EXPLICACION_PCB_F8.md`](docs/EXPLICACION_PCB_F8.md). Hay una versión corta en Word en
-[`docs/Descripcion_PCB_EVSE_Monitor.docx`](docs/Descripcion_PCB_EVSE_Monitor.docx).
+en [`docs/EXPLICACION_PCB_F8.md`](docs/EXPLICACION_PCB_F8.md), y las reglas de ruteo en
+[`docs/GUIA_RUTEO_F8.md`](docs/GUIA_RUTEO_F8.md). Hay una versión corta en Word en
+[`docs/Descripcion_PCB_EVSE_Monitor.docx`](docs/Descripcion_PCB_EVSE_Monitor.docx). Las vistas de cada capa de los
+Gerber están en [`docs/revisiones/gerber/`](docs/revisiones/gerber/).
 
 ## Arquitectura
 
@@ -157,6 +174,60 @@ flowchart LR
   AUTH --- RTDB
 ```
 
+## Qué tiene de interesante
+
+- **Medición directa sobre la red, con aislamiento reforzado.** La tensión entra por un divisor resistivo y un
+  amplificador aislado TI AMC3330. La corriente, por un transformador de núcleo partido que se abraza a L1 sin
+  cortar el cable. Las dos llegan a un ATM90E26, un medidor de energía monofásico que entrega los resultados por SPI.
+- **Sin contactor.** La placa no corta la potencia. Un PhotoMOS Panasonic con aislamiento reforzado de
+  5000 Vrms abre o cierra los bornes de habilitación del EVSE y el cargador hace el resto. La Rev 1.0 lleva el
+  AQY214EHAX (normalmente abierto), porque el AQY414EHAX (normalmente cerrado) no estaba en stock. Usan la misma
+  huella, así que el cambio fue de firmware.
+- **Tres zonas que no se tocan.** Zona de red, isla del EVSE y lado SELV, separadas por una franja sin cobre
+  en ninguna capa. Solo la cruzan las tres piezas hechas para eso, la fuente AC-DC aislada, el AMC3330 y el PhotoMOS.
+- **Las protecciones no dependen de internet.** El corte por temperatura, el botón de parada, las fallas, los límites
+  y el horario se deciden en la ESP32-S3. Si se cae el WiFi, las mediciones se guardan en un búfer de 7 MB en la flash
+  y se suben al volver. Un RTC con pila (DS3231) fecha todo aunque se vaya la luz.
+- **Conexión saliente cifrada, sin servidor propio.** La ESP32 entra a Firebase con su propia cuenta, sube los datos y
+  escucha sus órdenes por una conexión TLS que abre ella misma. Sin VPN y sin puertos abiertos en la casa.
+- **Ninguna orden se da por hecha.** En la app, «Pausar» o «Reanudar» muestra el recorrido App → Nube → Placa → K1 y
+  espera a que la placa confirme que el relé cambió.
+- **Se actualiza por internet.** El firmware nuevo se sube a la base en partes y la placa lo instala en unos 70 s,
+  con vuelta atrás si no arranca. Así llegaron a la placa el 1.0.2 y el 1.0.3.
+- **Pensada para fabricar.** SMD comunes en la cara superior para que JLCPCB los ensamble, y cada componente elegido
+  comparando 2 o 3 opciones contra su datasheet y el stock real.
+- **Revisada con scripts propios.** 58 scripts en Python leen los `.SchDoc` y el `.PcbDoc` de Altium para
+  revisar redes, clases, reglas y ruteo, y comparan los Gerber contra la PCB antes de mandarlos a fabricar.
+
+## Funcionando
+
+<table>
+  <tr>
+    <td width="58%"><img src="docs/fotos/banco_con_red.jpg" alt="Banco de pruebas: transformador de aislamiento, bombillo encendido como carga y la placa conectada"></td>
+    <td width="42%" rowspan="2" align="center"><img src="docs/fotos/app_celular.jpg" alt="Captura de la app en el celular: circuito de carga, temperaturas, red y medidor de potencia" width="250"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Con la red.</b> La placa se alimenta de la red a través de un transformador de aislamiento 110:110 V y mide un bombillo de prueba.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/fotos/sistema_completo.jpg" alt="El sistema completo: placa, sonda de temperatura, botón de parada y la app en el computador"></td>
+    <td><sub><b>La app en el celular</b> (captura real, antes de calibrar, por eso la tensión sale en 184 V). Arriba, el circuito de carga con K1, luego la sonda, la placa, la red y el medidor de potencia.<br><br><b>A la izquierda, el sistema completo.</b> Placa, sonda DS18B20, botón de parada de emergencia en J7 y la app abierta en el computador.</sub></td>
+  </tr>
+</table>
+
+### Pruebas por etapas
+
+De lo más seguro a lo más riesgoso. Primero sin energía, con el multímetro entre 39 puntos numerados del mapa. Luego
+con la fuente de banco a 3, 6 y 12 V, midiendo cada riel antes de subir. Después bloque por bloque con un firmware de
+pruebas (LEDs, botones, sensores, relé, medidor y WiFi). Y al final con la red, siempre a través de un transformador de
+aislamiento 1:1. El protocolo y su registro están en
+[`docs/pruebas/PROTOCOLO_PRUEBAS.md`](docs/pruebas/PROTOCOLO_PRUEBAS.md).
+
+<p align="center">
+  <img src="docs/pruebas/mapa_puntos.png" alt="Mapa de los 39 puntos de prueba sobre la vista superior de la PCB, con su designador de Altium" width="620"><br>
+  <sub><b>Mapa de pruebas.</b> 39 puntos numerados sobre la PCB, cada uno con su designador de Altium.</sub>
+</p>
+
 ## Componentes principales
 
 | Bloque | Pieza | Qué hace |
@@ -183,7 +254,7 @@ La lista completa, con las alternativas comparadas, el proveedor y la forma de m
 - Los bornes del EVSE se tratan como un circuito externo de potencial desconocido, con el mismo aislamiento
   reforzado hacia el lado SELV.
 - En el banco, con la PCB desnuda, la red siempre llega a través de un transformador de aislamiento 1:1
-  (D36); el producto terminado irá dentro de un gabinete (Rev 1.1).
+  (D36). El producto terminado irá dentro de un gabinete (Rev 1.1).
 
 ## Software
 
@@ -195,10 +266,10 @@ La lista completa, con las alternativas comparadas, el proveedor y la forma de m
 | Simulador | [`tools/simulador/`](tools/simulador/) | Hace las mismas llamadas a Firebase que el firmware, para probar la app sin la placa (con el emulador local o con el proyecto real) |
 
 El ESP32 entra a Firebase con su propia cuenta, escucha sus órdenes por una conexión saliente cifrada y sube los
-datos: sin puertos abiertos, sin VPN y sin servidor propio. Las protecciones se deciden en el ESP32 y funcionan sin
-internet. Cómo está hecho: [`ARQUITECTURA.md`](docs/software/ARQUITECTURA.md) · protocolo:
-[`PROTOCOLO_MENSAJES.md`](docs/software/PROTOCOLO_MENSAJES.md) · cómo subirlo a la placa, publicar la app y actualizar
-por OTA: [`GUIA_INSTALACION.md`](docs/software/GUIA_INSTALACION.md) · diseño de la app: [`DESIGN.md`](DESIGN.md).
+datos, sin puertos abiertos, sin VPN y sin servidor propio. Las protecciones se deciden en el ESP32 y funcionan sin
+internet. Cómo está hecho en [`ARQUITECTURA.md`](docs/software/ARQUITECTURA.md), el protocolo en
+[`PROTOCOLO_MENSAJES.md`](docs/software/PROTOCOLO_MENSAJES.md), cómo subirlo a la placa, publicar la app y actualizar
+por OTA en [`GUIA_INSTALACION.md`](docs/software/GUIA_INSTALACION.md) y el diseño de la app en [`DESIGN.md`](DESIGN.md).
 
 ## Estado
 
@@ -213,16 +284,17 @@ por OTA: [`GUIA_INSTALACION.md`](docs/software/GUIA_INSTALACION.md) · diseño d
 | F7 | todas | Compilación, footprints, clases de red y BOM con proveedores | ✅ 19 oct |
 | F8 | `EVSE_Monitor.PcbDoc` | Contorno, reglas de aislamiento, ubicación, ruteo, DRC y archivos de fabricación | ✅ 22 oct |
 | F9 | pedido y banco de pruebas | Pedido a JLCPCB, montaje, soldadura a mano y pruebas H0–H6 y S1–S6 | ✅ 24 nov (etiqueta `rev1.0`) |
-| F10 | `firmware/` y `app/` | Firmware del ESP32-S3, app web en Firebase e integración con la placa | 🔧 app publicada, placa en línea con red y OTA; falta calibrar (S7) y S8 |
+| F10 | `firmware/` y `app/` | Firmware del ESP32-S3, app web en Firebase e integración con la placa | 🔧 app publicada, placa en línea con red y OTA. Falta calibrar (S7) y S8 |
 
-El esquemático completo está en [`docs/revisiones/PROYECTO_F7.pdf`](docs/revisiones/PROYECTO_F7.pdf). El detalle de
-cada fase, con sus tareas, está en [`docs/PLAN_FASES.md`](docs/PLAN_FASES.md); las pruebas, con su registro, en
-[`docs/pruebas/PROTOCOLO_PRUEBAS.md`](docs/pruebas/PROTOCOLO_PRUEBAS.md), y lo que sigue, en
-[`NEXT_SESSION.md`](NEXT_SESSION.md).
+El detalle de cada fase, con sus tareas, está en [`docs/PLAN_FASES.md`](docs/PLAN_FASES.md), las decisiones (D1–D37)
+en [`docs/DECISIONES.md`](docs/DECISIONES.md) y lo que sigue en [`NEXT_SESSION.md`](NEXT_SESSION.md). El resumen del
+proyecto para leer en cinco minutos es el [informe en PDF](docs/informe/EVSE_Monitor_Informe.pdf).
 
 ## Fabricación
 
-Todo lo que necesita JLCPCB está en [`docs/fabricacion/`](docs/fabricacion/). El pedido pasó de PCBWay a JLCPCB el 30 oct 2026 (D20): la PCB es la misma y cambió la BOM. Las dos placas llegaron ensambladas el 20 nov; a mano solo se soldaron U1 (R-78CK3.3-0.5) y los pulsadores SW2/SW3.
+Todo lo que necesita JLCPCB está en [`docs/fabricacion/`](docs/fabricacion/). El pedido pasó de PCBWay a JLCPCB el
+30 oct 2026 (D20). La PCB es la misma y cambió la BOM. Las dos placas llegaron ensambladas el 20 nov y a mano solo se
+soldaron U1 (R-78CK3.3-0.5) y los pulsadores SW2/SW3.
 
 | Archivo | Para qué |
 |---|---|
@@ -233,8 +305,7 @@ Todo lo que necesita JLCPCB está en [`docs/fabricacion/`](docs/fabricacion/). E
 | `GUIA_PEDIDO_JLC.md` | El pedido paso a paso, campo por campo |
 | `GUIA_PEDIDO.md`, `PEDIDO_PCBWAY.md`, `*_PCBWay.*` | El pedido de PCBWay (historia) |
 
-Las vistas de cada capa de los Gerber, tal como deben verse en el visor del fabricante, están en
-[`docs/revisiones/gerber/`](docs/revisiones/gerber/). El modelo STEP pesa 20 MB y se regenera con el OutJob.
+El modelo STEP pesa 20 MB y se regenera con el OutJob.
 
 ## Estructura del repositorio
 
@@ -256,7 +327,8 @@ Las vistas de cada capa de los Gerber, tal como deben verse en el visor del fabr
     ├── esquemas/             esquemas por bloque, tal como se dibujan en Altium
     ├── fabricacion/          paquete para JLCPCB y carrito de compras
     ├── fotos/                fotos de la placa funcionando y capturas de la app
-    ├── img/                  render, layout y esquemático de este README
+    ├── img/                  render, layout, hojas del esquemático y miniatura del video de este README
+    ├── informe/              informe del proyecto en PDF (5 páginas) y el HTML que lo genera
     ├── pruebas/              protocolo de pruebas de la placa, registro y mapa de 39 puntos
     ├── revisiones/           PDF del esquemático por fase, capturas de la PCB y vistas de los Gerber
     ├── software/             arquitectura, protocolo de mensajes y guía de instalación
@@ -276,6 +348,6 @@ trabajo, que vive en otra carpeta, y se actualiza al cierre de cada sesión con
 
 **Nicolás Gómez Ramírez** · Ingeniería Electrónica, Pontificia Universidad Javeriana · Hardware en IoT, 2026
 
-[▶ Video](https://youtu.be/911OGRqqaCk) · [nicolasgomez.dev](https://nicolasgomez.dev) · [LinkedIn](https://www.linkedin.com/in/nicolas-gomez-elec)
+[▶ Video](https://youtu.be/911OGRqqaCk) · [📄 Informe](docs/informe/EVSE_Monitor_Informe.pdf) · [nicolasgomez.dev](https://nicolasgomez.dev) · [LinkedIn](https://www.linkedin.com/in/nicolas-gomez-elec)
 
 </div>
