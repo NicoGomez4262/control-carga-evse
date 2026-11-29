@@ -116,6 +116,8 @@ SOFTWARE (Fase 10) · ► ESTÁS AQUÍ: integración con la placa (10H)
 ## Tareas pendientes de la Fase 9 (hardware)
 
 - [x] Pedido a JLCPCB y recepción de las 2 placas ensambladas (20 nov).
+  - 4 nov: pedido enviado a JLC (**SMT026103065096_Y14**). JLC preguntó por la polaridad de BT1, J1, J2, J4, J6 y J7: revisado contra el PcbDoc y está bien. Pin 1 de J4, J6, J7 y K1 en su pad; las borneras con la entrada hacia afuera; BT1 con las patas arriba y abajo (pads 1 y 2 = `RTC_VBAT`, 3 = GND). C2 y C3 también bien. Respuesta: proceder, y cuidar el riel superior que agregaron, porque U4, J3 y J5 sobresalen por encima.
+  - 6 nov: ubicación corregida de JLC («Confirm Parts Placement») revisada contra el PcbDoc. Coinciden el pin 1 de U2–U7, U4, Y1, K1 y las borneras, la polaridad de C2, C3, D1 y D2, y la orientación de BT1, J3 y J5. U1, F1B/F2B y SW2/SW3 quedan vacíos. LEDs, Q1–Q3 y D5 no se distinguen en la captura. Se aprueba.
 - [x] H1, H2 y H3 en la placa 1 (20 nov).
 - [x] H0 con lupa (24 nov). Faltan las fotos de las dos caras en `docs/pruebas/fotos/`.
 - [x] H5: USB y `esptool` (24 nov): COM8, ESP32-S3 rev v0.2, 16 MB + PSRAM de 2 MB, MAC 10:bd:a3:65:01:08.
